@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Climate of Pakistan Quiz</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(135deg, #0f4c5c, #2a9d8f);
+
+    padding: 20px;
+}
+
+.quiz-container {
+    width: 100%;
+    max-width: 800px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* HEADER */
+
+.header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.header h1 {
+    color: #0f4c5c;
+    margin-bottom: 8px;
+}
+
+.header p {
+    color: #666;
+}
+
+/* TOP INFORMATION */
+
+.top-info {
+    display: flex;
+    justify-content: space-between;
+
+    margin-bottom: 10px;
+
+    font-weight: bold;
+}
+
+/* PROGRESS BAR */
+
+.progress-container {
+    width: 100%;
+    height: 10px;
+
+    background: #ddd;
+
+    border-radius: 10px;
+
+    margin-bottom: 25px;
+
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+
+    width: 0%;
+
+    background: #2a9d8f;
+
+    transition: width 0.3s;
+}
+
+/* TIMER */
+
+.timer-container {
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 20px;
+}
+
+.timer {
+    width: 80px;
+    height: 80px;
+
+    border-radius: 50%;
+
+    background: #2a9d8f;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    font-size: 25px;
+    font-weight: bold;
+}
+
+/* QUESTION */
+
+.question-number {
+    color: #2a9d8f;
+
+    font-weight: bold;
+
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 23px;
+
+    color: #222;
+
+    margin-bottom: 25px;
+
+    line-height: 1.4;
+}
+
+/* OPTIONS */
+
+.options {
+    display: grid;
+
+    gap: 12px;
+}
+
+.option {
+    padding: 15px;
+
+    border: 2px solid #ddd;
+
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    font-size: 17px;
+
+    transition: 0.2s;
+}
+
+.option:hover {
+    background: #e8f8f5;
+
+    border-color: #2a9d8f;
+}
+
+.option.correct {
+    background: #d4edda;
+
+    border-color: #28a745;
+
+    color: #155724;
+}
+
+.option.wrong {
+    background: #f8d7da;
+
+    border-color: #dc3545;
+
+    color: #721c24;
+}
+
+.option.disabled {
+    pointer-events: none;
+}
+
+/* FEEDBACK */
+
+.feedback {
+    text-align: center;
+
+    margin-top: 15px;
+
+    min-height: 25px;
+
+    font-weight: bold;
+}
+
+/* BUTTON */
+
+button {
+    border: none;
+
+    padding: 13px 30px;
+
+    border-radius: 8px;
+
+    background: #0f4c5c;
+
+    color: white;
+
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2a9d8f;
+}
+
+.next-btn {
+    display: block;
+
+    margin: 20px auto 0;
+}
+
+/* RESULT */
+
+.result {
+    display: none;
+
+    text-align: center;
+}
+
+.result h2 {
+    color: #0f4c5c;
+
+    font-size: 32px;
+
+    margin-bottom: 20px;
+}
+
+.final-score {
+    font-size: 55px;
+
+    font-weight: bold;
+
+    color: #2a9d8f;
+
+    margin: 20px;
+}
+
+.result-message {
+    font-size: 19px;
+
+    color: #555;
+
+    margin-bottom: 25px;
+}
+
+@media(max-width:600px) {
+
+    .quiz-container {
+        padding: 20px;
+    }
+
+    .question {
+        font-size: 19px;
+    }
+
+    .option {
+        font-size: 15px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="quiz-container">
+
+    <!-- QUIZ HEADER -->
+
+    <div class="header">
+
+        <h1>🌍 Climate of Pakistan</h1>
+
+        <p>
+            Test your knowledge about the climate of Pakistan
+        </p>
+
+    </div>
+
+
+    <!-- QUIZ SECTION -->
+
+    <div id="quiz-section">
+
+        <div class="top-info">
+
+            <span id="question-count">
+                Question 1 of 10
+            </span>
+
+            <span id="score-display">
+                Score: 0
+            </span>
+
+        </div>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-container">
+
+            <div
+                class="progress-bar"
+                id="progress-bar">
+            </div>
+
+        </div>
+
+
+        <!-- TIMER -->
+
+        <div class="timer-container">
+
+            <div class="timer">
+
+                <span id="time">
+                    15
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <!-- QUESTION -->
+
+        <div
+            class="question-number"
+            id="question-number">
+
+            QUESTION 1
+
+        </div>
+
+
+        <div
+            class="question"
+            id="question">
+
+        </div>
+
+
+        <!-- OPTIONS -->
+
+        <div
+            class="options"
+            id="options">
+
+        </div>
+
+
+        <!-- FEEDBACK -->
+
+        <div
+            class="feedback"
+            id="feedback">
+
+        </div>
+
+
+        <!-- NEXT BUTTON -->
+
+        <button
+            class="next-btn"
+            id="next-btn"
+            style="display:none;">
+
+            Next Question →
+
+        </button>
+
+    </div>
+
+
+    <!-- RESULT SECTION -->
+
+    <div
+        class="result"
+        id="result">
+
+        <h2>
+            🎉 Quiz Completed!
+        </h2>
+
+        <div
+            class="final-score"
+            id="final-score">
+
+            0/10
+
+        </div>
+
+        <div
+            class="result-message"
+            id="result-message">
+
+        </div>
+
+
+        <!-- YOUR RESTART FUNCTION -->
+
+        <button
+            onclick="restartQuiz()">
+
+            🔄 Restart Quiz
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================
+   QUIZ QUESTIONS
+========================= */
+
+const questions = [
+
+    {
+        question:
+        "What type of climate is common in most parts of Pakistan?",
+
+        options: [
+            "Arid and semi-arid",
+            "Polar",
+            "Tropical rainforest",
+            "Equatorial"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "Which factor strongly affects the temperature of northern Pakistan?",
+
+        options: [
+            "Altitude",
+            "Ocean currents",
+            "Volcanoes",
+            "Latitude only"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "Which monsoon brings rainfall to Pakistan during summer?",
+
+        options: [
+            "Southwest Monsoon",
+            "Northeast Monsoon",
+            "Northwest Monsoon",
+            "Arctic Monsoon"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "Which area generally receives the highest rainfall?",
+
+        options: [
+            "Northern mountainous areas",
+            "Thar Desert",
+            "Balochistan Plateau",
+            "Coastal Sindh"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "Which is one of the driest regions of Pakistan?",
+
+        options: [
+            "Thar Desert",
+            "Murree",
+            "Islamabad",
+            "Swat"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "What causes much of the winter rainfall in northern and western Pakistan?",
+
+        options: [
+            "Western Depressions",
+            "Summer monsoon",
+            "Sea breeze",
+            "Tropical cyclones"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "Which season generally has the highest temperatures in Pakistan?",
+
+        options: [
+            "Summer",
+            "Winter",
+            "Autumn",
+            "Spring"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "Why are mountainous areas generally cooler?",
+
+        options: [
+            "They have greater altitude",
+            "They are closer to deserts",
+            "They receive no sunlight",
+            "They are near the Equator"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "Which city receives significant summer monsoon rainfall?",
+
+        options: [
+            "Islamabad",
+            "Quetta",
+            "Turbat",
+            "Gwadar"
+        ],
+
+        answer: 0
+    },
+
+    {
+        question:
+        "Which desert is located mainly in southeastern Pakistan?",
+
+        options: [
+            "Thar Desert",
+            "Sahara Desert",
+            "Gobi Desert",
+            "Atacama Desert"
+        ],
+
+        answer: 0
+    }
+
+];
+
+
+/* =========================
+   VARIABLES
+========================= */
+
+let currentQuestion = 0;
+
+let score = 0;
+
+let timeLeft = 15;
+
+let timerInterval;
+
+let answered = false;
+
+
+/* =========================
+   HTML ELEMENTS
+========================= */
+
+const questionElement =
+    document.getElementById("question");
+
+const optionsElement =
+    document.getElementById("options");
+
+const questionCount =
+    document.getElementById("question-count");
+
+const questionNumber =
+    document.getElementById("question-number");
+
+const scoreDisplay =
+    document.getElementById("score-display");
+
+const progressBar =
+    document.getElementById("progress-bar");
+
+const timeElement =
+    document.getElementById("time");
+
+const feedback =
+    document.getElementById("feedback");
+
+const nextBtn =
+    document.getElementById("next-btn");
+
+
+/* =========================
+   LOAD QUESTION
+========================= */
+
+function loadQuestion() {
+
+    clearInterval(timerInterval);
+
+    answered = false;
+
+    timeLeft = 15;
+
+    timeElement.textContent = timeLeft;
+
+    feedback.textContent = "";
+
+    nextBtn.style.display = "none";
+
+
+    const q =
+        questions[currentQuestion];
+
+
+    questionElement.textContent =
+        q.question;
+
+
+    questionCount.textContent =
+        `Question ${currentQuestion + 1} of ${questions.length}`;
+
+
+    questionNumber.textContent =
+        `QUESTION ${currentQuestion + 1}`;
+
+
+    scoreDisplay.textContent =
+        `Score: ${score}`;
+
+
+    progressBar.style.width =
+        `${((currentQuestion) / questions.length) * 100}%`;
+
+
+    optionsElement.innerHTML = "";
+
+
+    q.options.forEach((option, index) => {
+
+        const button =
+            document.createElement("div");
+
+        button.classList.add("option");
+
+        button.textContent =
+            `${String.fromCharCode(65 + index)}. ${option}`;
+
+
+        button.onclick = function() {
+
+            selectAnswer(
+                index,
+                button
+            );
+
+        };
+
+
+        optionsElement.appendChild(button);
+
+    });
+
+
+    startTimer();
+
+}
+
+
+/* =========================
+   TIMER
+========================= */
+
+function startTimer() {
+
+    timerInterval =
+        setInterval(function() {
+
+            timeLeft--;
+
+            timeElement.textContent =
+                timeLeft;
+
+
+            if(timeLeft <= 0) {
+
+                clearInterval(timerInterval);
+
+                timeUp();
+
+            }
+
+        }, 1000);
+
+}
+
+
+/* =========================
+   SELECT ANSWER
+========================= */
+
+function selectAnswer(
+    selectedIndex,
+    selectedButton
+) {
+
+    if(answered) return;
+
+    answered = true;
+
+    clearInterval(timerInterval);
+
+
+    const correctIndex =
+        questions[currentQuestion].answer;
+
+
+    const allOptions =
+        document.querySelectorAll(".option");
+
+
+    allOptions.forEach(function(option) {
+
+        option.classList.add("disabled");
+
+    });
+
+
+    if(selectedIndex === correctIndex) {
+
+        selectedButton.classList.add("correct");
+
+        feedback.textContent =
+            "✓ Correct Answer!";
+
+        feedback.style.color =
+            "#28a745";
+
+        score++;
+
+        scoreDisplay.textContent =
+            `Score: ${score}`;
+
+    }
+
+    else {
+
+        selectedButton.classList.add("wrong");
+
+        allOptions[correctIndex]
+            .classList.add("correct");
+
+        feedback.textContent =
+            "✗ Incorrect Answer!";
+
+        feedback.style.color =
+            "#dc3545";
+
+    }
+
+
+    nextBtn.style.display =
+        "block";
+
+}
+
+
+/* =========================
+   TIME UP
+========================= */
+
+function timeUp() {
+
+    if(answered) return;
+
+    answered = true;
+
+
+    const allOptions =
+        document.querySelectorAll(".option");
+
+
+    allOptions.forEach(function(option) {
+
+        option.classList.add("disabled");
+
+    });
+
+
+    const correctIndex =
+        questions[currentQuestion].answer;
+
+
+    allOptions[correctIndex]
+        .classList.add("correct");
+
+
+    feedback.textContent =
+        "⏰ Time's Up!";
+
+
+    feedback.style.color =
+        "#dc3545";
+
+
+    nextBtn.style.display =
+        "block";
+
+}
+
+
+/* =========================
+   NEXT QUESTION
+========================= */
+
+nextBtn.onclick = function() {
+
+    currentQuestion++;
+
+
+    if(currentQuestion < questions.length) {
+
+        loadQuestion();
+
+    }
+
+    else {
+
+        showResult();
+
+    }
+
+};
+
+
+/* =========================
+   SHOW RESULT
+========================= */
+
+function showResult() {
+
+    clearInterval(timerInterval);
+
+
+    document.getElementById("quiz-section")
+        .style.display = "none";
+
+
+    document.getElementById("result")
+        .style.display = "block";
+
+
+    document.getElementById("final-score")
+        .textContent =
+        `${score}/${questions.length}`;
+
+
+    const percentage =
+        (score / questions.length) * 100;
+
+
+    let message;
+
+
+    if(percentage === 100) {
+
+        message =
+            "🏆 Outstanding! You are a Climate Expert!";
+
+    }
+
+    else if(percentage >= 80) {
+
+        message =
+            "🌟 Excellent! You have great knowledge of Pakistan's climate.";
+
+    }
+
+    else if(percentage >= 60) {
+
+        message =
+            "👍 Good job! Keep learning.";
+
+    }
+
+    else if(percentage >= 40) {
+
+        message =
+            "📚 Fair attempt. Review the topic and try again.";
+
+    }
+
+    else {
+
+        message =
+            "💪 Keep practicing. You can improve your score!";
+
+    }
+
+
+    document.getElementById("result-message")
+        .textContent = message;
+
+}
+
+
+/* =========================
+   RESTART QUIZ
+========================= */
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    document.getElementById("result").style.display =
+        "none";
+
+    document.getElementById("quiz-section").style.display =
+        "block";
+
+    loadQuestion();
+
+}
+
+
+/* =========================
+   START QUIZ
+========================= */
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
